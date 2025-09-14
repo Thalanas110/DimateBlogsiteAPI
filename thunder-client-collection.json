@@ -1,0 +1,330 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "BlogSite API",
+  "dateExported": "2025-09-11",
+  "version": "1.2.0",
+  "folders": [
+    {
+      "id": "users",
+      "name": "Users",
+      "containerId": "",
+      "created": "2025-09-11T00:00:00.000Z",
+      "sortNum": 10000
+    },
+    {
+      "id": "posts", 
+      "name": "Posts",
+      "containerId": "",
+      "created": "2025-09-11T00:00:00.000Z",
+      "sortNum": 20000
+    },
+    {
+      "id": "categories",
+      "name": "Categories", 
+      "containerId": "",
+      "created": "2025-09-11T00:00:00.000Z",
+      "sortNum": 30000
+    },
+    {
+      "id": "comments",
+      "name": "Comments",
+      "containerId": "",
+      "created": "2025-09-11T00:00:00.000Z", 
+      "sortNum": 40000
+    }
+  ],
+  "requests": [
+    {
+      "id": "api-info",
+      "name": "API Info",
+      "url": "http://localhost/BlogsiteAPI/",
+      "method": "GET",
+      "sortNum": 5000,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": []
+    },
+    {
+      "id": "register-user",
+      "name": "Register User",
+      "url": "http://localhost/BlogsiteAPI/api/users.php",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"username\": \"testuser\",\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\",\n  \"first_name\": \"Test\",\n  \"last_name\": \"User\",\n  \"role\": \"user\"\n}"
+      },
+      "folderId": "users"
+    },
+    {
+      "id": "login-user",
+      "name": "Login User", 
+      "url": "http://localhost/BlogsiteAPI/api/users.php/login",
+      "method": "POST",
+      "sortNum": 10100,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"password\"\n}"
+      },
+      "folderId": "users"
+    },
+    {
+      "id": "get-users",
+      "name": "Get All Users",
+      "url": "http://localhost/BlogsiteAPI/api/users.php?page=1&limit=10",
+      "method": "GET",
+      "sortNum": 10200,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "folderId": "users"
+    },
+    {
+      "id": "get-user",
+      "name": "Get Single User",
+      "url": "http://localhost/BlogsiteAPI/api/users.php/1",
+      "method": "GET",
+      "sortNum": 10300,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "folderId": "users"
+    },
+    {
+      "id": "update-user",
+      "name": "Update User",
+      "url": "http://localhost/BlogsiteAPI/api/users.php/1",
+      "method": "PUT",
+      "sortNum": 10400,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"first_name\": \"Updated\",\n  \"last_name\": \"Name\"\n}"
+      },
+      "folderId": "users"
+    },
+    {
+      "id": "create-post",
+      "name": "Create Post",
+      "url": "http://localhost/BlogsiteAPI/api/posts.php",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"title\": \"My New Blog Post\",\n  \"content\": \"<p>This is the content of my new blog post. It can contain HTML tags for formatting.</p><p>Here's another paragraph with <strong>bold text</strong> and <em>italic text</em>.</p>\",\n  \"excerpt\": \"This is a short excerpt of my blog post.\",\n  \"author_id\": 2,\n  \"category_id\": 1,\n  \"status\": \"published\"\n}"
+      },
+      "folderId": "posts"
+    },
+    {
+      "id": "get-posts",
+      "name": "Get All Posts",
+      "url": "http://localhost/BlogsiteAPI/api/posts.php?page=1&limit=10&status=published",
+      "method": "GET",
+      "sortNum": 20100,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "folderId": "posts"
+    },
+    {
+      "id": "get-post",
+      "name": "Get Single Post",
+      "url": "http://localhost/BlogsiteAPI/api/posts.php/1",
+      "method": "GET",
+      "sortNum": 20200,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "folderId": "posts"
+    },
+    {
+      "id": "get-post-by-slug",
+      "name": "Get Post by Slug",
+      "url": "http://localhost/BlogsiteAPI/api/posts.php/slug/getting-started-with-php-oop",
+      "method": "GET",
+      "sortNum": 20300,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "folderId": "posts"
+    },
+    {
+      "id": "search-posts",
+      "name": "Search Posts",
+      "url": "http://localhost/BlogsiteAPI/api/posts.php/search",
+      "method": "POST",
+      "sortNum": 20400,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"query\": \"PHP\",\n  \"page\": 1,\n  \"limit\": 10\n}"
+      },
+      "folderId": "posts"
+    },
+    {
+      "id": "update-post",
+      "name": "Update Post",
+      "url": "http://localhost/BlogsiteAPI/api/posts.php/1",
+      "method": "PUT",
+      "sortNum": 20500,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"title\": \"Updated Post Title\",\n  \"content\": \"<p>This is the updated content.</p>\",\n  \"status\": \"published\"\n}"
+      },
+      "folderId": "posts"
+    },
+    {
+      "id": "create-category",
+      "name": "Create Category",
+      "url": "http://localhost/BlogsiteAPI/api/categories.php",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"New Category\",\n  \"description\": \"Description for the new category\"\n}"
+      },
+      "folderId": "categories"
+    },
+    {
+      "id": "get-categories",
+      "name": "Get All Categories",
+      "url": "http://localhost/BlogsiteAPI/api/categories.php?page=1&limit=10",
+      "method": "GET",
+      "sortNum": 30100,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "folderId": "categories"
+    },
+    {
+      "id": "get-category",
+      "name": "Get Single Category",
+      "url": "http://localhost/BlogsiteAPI/api/categories.php/1",
+      "method": "GET",
+      "sortNum": 30200,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "folderId": "categories"
+    },
+    {
+      "id": "get-category-by-slug",
+      "name": "Get Category by Slug",
+      "url": "http://localhost/BlogsiteAPI/api/categories.php/slug/technology",
+      "method": "GET",
+      "sortNum": 30300,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "folderId": "categories"
+    },
+    {
+      "id": "create-comment",
+      "name": "Create Comment",
+      "url": "http://localhost/BlogsiteAPI/api/comments.php",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type", 
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"post_id\": 1,\n  \"author_name\": \"John Tester\",\n  \"author_email\": \"john.tester@example.com\",\n  \"author_url\": \"https://johntester.com\",\n  \"content\": \"This is a test comment. Great post!\"\n}"
+      },
+      "folderId": "comments"
+    },
+    {
+      "id": "get-comments",
+      "name": "Get All Comments",
+      "url": "http://localhost/BlogsiteAPI/api/comments.php?page=1&limit=10&status=approved",
+      "method": "GET",
+      "sortNum": 40100,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "folderId": "comments"
+    },
+    {
+      "id": "get-comments-by-post",
+      "name": "Get Comments by Post",
+      "url": "http://localhost/BlogsiteAPI/api/comments.php/post/1?page=1&limit=10&status=approved",
+      "method": "GET",
+      "sortNum": 40200,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "folderId": "comments"
+    },
+    {
+      "id": "approve-comment",
+      "name": "Approve Comment",
+      "url": "http://localhost/BlogsiteAPI/api/comments.php/approve/1",
+      "method": "POST",
+      "sortNum": 40300,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "folderId": "comments"
+    },
+    {
+      "id": "reject-comment",
+      "name": "Reject Comment",
+      "url": "http://localhost/BlogsiteAPI/api/comments.php/reject/1",
+      "method": "POST",
+      "sortNum": 40400,
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2025-09-11T00:00:00.000Z",
+      "folderId": "comments"
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+    "client": "Thunder Client",
+    "collectionName": "BlogSite API Tests",
+    "dateExported": "2025-09-11T12:00:00.000Z",
+    "version": "1.1",
+    "folders": [
+        {
+            "id": "auth-folder",
+            "name": "🔐 Authentication",
+            "containerId": "",
+            "created": "2025-09-11T12:00:00.000Z"
+        },
+        {
+            "id": "posts-folder", 
+            "name": "📝 Posts",
+            "containerId": "",
+            "created": "2025-09-11T12:00:00.000Z"
+        },
+        {
+            "id": "categories-folder",
+            "name": "📂 Categories", 
+            "containerId": "",
+            "created": "2025-09-11T12:00:00.000Z"
+        },
+        {
+            "id": "comments-folder",
+            "name": "💬 Comments",
+            "containerId": "",
+            "created": "2025-09-11T12:00:00.000Z"
+        }
+    ],
+    "requests": [
+        {
+            "id": "signin-test",
+            "name": "✅ Sign In (Valid Credentials)",
+            "url": "http://localhost/BlogsiteAPI/api/users.php",
+            "method": "POST",
+            "sortNum": 10,
+            "created": "2025-09-11T12:00:00.000Z",
+            "modified": "2025-09-11T12:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"action\": \"signin\",\n  \"username\": \"admin\",\n  \"password\": \"password\"\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "set-env-var",
+                    "custom": "json.data.session_token",
+                    "action": "setto",
+                    "value": "{{auth_token}}"
+                }
+            ],
+            "containerId": "auth-folder"
+        },
+        {
+            "id": "signin-test-wrong",
+            "name": "❌ Sign In (Wrong Password - Should Fail)",
+            "url": "http://localhost/BlogsiteAPI/api/users.php",
+            "method": "POST",
+            "sortNum": 20,
+            "created": "2025-09-11T12:00:00.000Z",
+            "modified": "2025-09-11T12:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"action\": \"signin\",\n  \"username\": \"admin\",\n  \"password\": \"password1\"\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "401"
+                }
+            ],
+            "containerId": "auth-folder"
+        },
+        {
+            "id": "signup-test",
+            "name": "📝 Sign Up New User",
+            "url": "http://localhost/BlogsiteAPI/api/users.php",
+            "method": "POST", 
+            "sortNum": 30,
+            "created": "2025-09-11T12:00:00.000Z",
+            "modified": "2025-09-11T12:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"action\": \"signup\",\n  \"username\": \"testuser\",\n  \"password\": \"TestPass123!\",\n  \"email\": \"test@example.com\",\n  \"first_name\": \"Test\",\n  \"last_name\": \"User\"\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                }
+            ],
+            "containerId": "auth-folder"
+        },
+        {
+            "id": "get-posts",
+            "name": "📖 Get All Posts",
+            "url": "http://localhost/BlogsiteAPI/api/posts.php",
+            "method": "GET",
+            "sortNum": 40,
+            "created": "2025-09-11T12:00:00.000Z", 
+            "modified": "2025-09-11T12:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal", 
+                    "value": "200"
+                }
+            ],
+            "containerId": "posts-folder"
+        },
+        {
+            "id": "create-post",
+            "name": "✍️ Create New Post",
+            "url": "http://localhost/BlogsiteAPI/api/posts.php",
+            "method": "POST",
+            "sortNum": 50,
+            "created": "2025-09-11T12:00:00.000Z",
+            "modified": "2025-09-11T12:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Authorization", 
+                    "value": "Bearer {{auth_token}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"title\": \"My Awesome Blog Post\",\n  \"content\": \"This is the content of my awesome blog post with lots of interesting information!\",\n  \"category_id\": 1,\n  \"status\": \"published\"\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                }
+            ],
+            "containerId": "posts-folder"
+        },
+        {
+            "id": "get-categories",
+            "name": "📁 Get All Categories",
+            "url": "http://localhost/BlogsiteAPI/api/categories.php",
+            "method": "GET",
+            "sortNum": 60,
+            "created": "2025-09-11T12:00:00.000Z",
+            "modified": "2025-09-11T12:00:00.000Z",
+            "headers": [],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ],
+            "containerId": "categories-folder"
+        },
+        {
+            "id": "create-category",
+            "name": "📂 Create New Category",
+            "url": "http://localhost/BlogsiteAPI/api/categories.php",
+            "method": "POST",
+            "sortNum": 70,
+            "created": "2025-09-11T12:00:00.000Z",
+            "modified": "2025-09-11T12:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"name\": \"Web Development\",\n  \"description\": \"All about web development technologies and best practices\"\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                }
+            ],
+            "containerId": "categories-folder"
+        }
+    ]
+}
